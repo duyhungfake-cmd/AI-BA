@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Next.js build output
+.next/
+out/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+
+# Temporary & local inbox
+.prep-inbox/
+*.log
+*.tsbuildinfo
+
+# Local reference repos (excluded from personal portfolio repo)
+agentic-awesome-skills-main/
+
+# OS / IDE
+.DS_Store
+Thumbs.db

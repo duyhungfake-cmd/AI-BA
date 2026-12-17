@@ -1,0 +1,51 @@
+name: Deploy PREP AI-BA to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "gh-pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: learning-app/package-lock.json
+
+      - name: Install dependencies
+        working-directory: learning-app
+        run: npm ci
+
+      - name: Run unit tests
+        working-directory: learning-app
+        run: npm test
+
+      - name: Build static export for /AI-BA
+        working-directory: learning-app
+        env:
+          STATIC_EXPORT: "true"
+          NEXT_PUBLIC_BASE_PATH: "/AI-BA"
+        run: |
+          npm run build
+          touch out/.nojekyll
+
+      - name: Deploy static site to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./learning-app/out
+          enable_jekyll: false

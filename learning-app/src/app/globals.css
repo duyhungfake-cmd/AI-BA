@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+:root {
+  --prep-navy: #001B5E;
+  --prep-royal: #002B80;
+  --prep-blue: #0071F9;
+  --prep-title: #233876;
+  --prep-ice: #EBF5FF;
+  --prep-pill: #DFF1FF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #1E293B;
+  font-family: var(--font-be-vietnam), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Signature Prep Edu radial blue hero canvas with subtle concentric rings */
+.prep-hero-bg {
+  background: radial-gradient(circle at 50% 72%, #1B8BFF 0%, #0071F9 34%, #0044B8 68%, #001B5E 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.prep-hero-rings::before,
+.prep-hero-rings::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+.prep-hero-rings::before {
+  width: 560px;
+  height: 560px;
+  box-shadow: 0 0 0 120px rgba(255, 255, 255, 0.03), 0 0 0 260px rgba(255, 255, 255, 0.02);
+}
+
+.prep-hero-rings::after {
+  width: 960px;
+  height: 960px;
+}
+
+.prep-cta-glow {
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.2), 0 18px 38px rgba(0, 27, 94, 0.28);
+}
+
+.prep-step-card {
+  background: linear-gradient(135deg, #001B5E 0%, #003594 52%, #0071F9 100%);
+}
+
+.prep-navy-section {
+  background: linear-gradient(160deg, #00184D 0%, #002D85 60%, #0048C4 100%);
+}
